@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Академия Будущего</title>
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <style>
+        body {
+            margin: 0;
+            font-family:"Times New Roman", Times, serif;
+            background-color: #f6f9fc;
+            color: #333;
+            display: flex;
+            height: 100vh;
+        }
+
+    	nav {
+    		background: linear-gradient(180deg, #001f4d, #0073e6) !important;
+    		color: white !important;
+    		width: 220px;
+    		padding: 30px 15px;
+    		box-sizing: border-box;
+    		height: 100vh;
+    		position: fixed;
+    		left: 0;
+    		top: 0;
+    		bottom: 0;
+    		z-index: 10;
+	}
+
+/* 📱 Адаптация без изменения положения панели */
+	@media (max-width: 768px) {
+    	body {
+        	flex-direction: column;
+    	}
+
+
+	main {
+        	margin-left: 200px;
+        	padding: 15px;
+    	}
+
+    	section {
+        		padding: 15px;
+    	}
+
+    	.teacher {
+        		width: 100%;
+    	}
+
+    img {
+        	max-width: 100%;
+        	height: auto;
+    	}	
+
+    #about div {
+        flex-direction: column;
+    }
+}
+
+
+        nav h1 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+
+/* 👇 Добавляем фон за текстом */
+	nav h1::before {
+    			content: "";
+    			position: absolute;
+    			top: -5px; /* было -10px, теперь чуть выше — можно менять */
+    			left: 50%;
+    			transform: translateX(-50%);
+    			width: 220px;
+   			height: 120px; /* увеличили высоту, чтобы фон уходил чуть ниже текста */
+    			background-image: url("fone.jpg");
+    			background-size: cover;
+    			background-position: center;
+    			border-radius: 10px;
+    			z-index: -1;
+    			opacity: 0.8;
+		}
+
+
+        nav a {
+		display: block;
+    		color: white;
+    		text-decoration: none;
+    		margin: 12px 0;
+    		font-size: 20px; /* чуть больше шрифт */
+    		font-family: "Times New Roman", Times, serif;
+    		font-weight: bold;
+    		padding: 8px 0;
+    		border-bottom: 1.5px solid rgba(255, 255, 255, 0.5); /* белая полоска между пунктами */
+    		transition: color 0.3s ease, transform 0.2s ease;
+	}
+
+	nav a:hover {
+    			color: #ffea8a; /* мягкий золотистый при наведении */
+    			transform: translateX(5px);
+		}
+
+        /* Основное содержимое */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #002b5c;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 5px;
+        }
+
+        .teachers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .teacher {
+            background: #f0f4f9;
+            padding: 15px;
+            border-radius: 8px;
+            width: calc(50% - 20px);
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .teacher img {
+    		width: 100%;
+    		aspect-ratio: 1 / 1; /* делает картинку квадратной */
+    		object-fit: cover;   /* аккуратно обрезает по центру */
+    		border-radius: 10px;
+	}
+
+        footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Академия<br>Тейвата✨</h1>
+        <a href="#about">О нас</a>
+        <a href="#teachers">Преподаватели</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#map">Планировка</a>
+    </nav>
+
+    <main>
+        <section id="about">
+    <h2>О нас</h2>
+
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+        <!-- Фото слева -->
+        <img src="academy.png" alt="Академия" style="width: 300px; border-radius: 10px;">
+
+        <!-- Текст справа -->
+        <div style="flex: 1; min-width: 250px;">
+            <p style="font-size: 18px; font-weight: 600; line-height: 1.6; color: #222;">
+                Академия Тейвата — это современное образовательное пространство, где каждый студент раскрывает свой потенциал.  
+                Мы объединяем знания, технологии и творчество, чтобы готовить специалистов нового поколения.  
+                Наши преподаватели вдохновляют, а атмосфера академии помогает каждому расти и достигать целей.
+            </p>
+        </div>
+    </div>
+</section>
+
+        <section id="teachers">
+            <h2>Преподаватели👩🏻‍🏫🧑🏻‍🏫</h2>
+            <div class="teachers">
+                <div class="teacher">
+                    <img src="teppei.jpg" alt="Теппей">
+                    <h3>Теппей</h3>
+                    <p>Директор академий</p>
+                </div>
+                <div class="teacher">
+                    <img src="haitam.jpg" alt="Аль-Хайтам">
+                    <h3>Аль-Хайтам</h3>
+                    <p>Преподаватель Философии и Владения элементами для всех курсов.</p>
+                </div>
+            
+        	<div class="teacher">
+                    <img src="varka.jpg" alt="Варка">
+                    <h3>Варка</h3>
+                    <p>Преподаватель Физической культуры и Боевых искусств для всех курсов</p>
+                </div>
+            
+		<div class="teacher">
+                    <img src="nilu.jpg" alt="Нилу">
+                    <h3>Нилу</h3>
+                    <p>Преподаватель Биологии для всех курсов</p>
+                </div>
+
+		<div class="teacher">
+                    <img src="Pantalone.jpg" alt="Нилу">
+                    <h3>Панталоне</h3>
+                    <p>Преподаватель Истории Тейвата для курсов колледжа</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="schedule">
+            <h2>Расписание Университета</h2>
+            <p>Посмотрите актуальное расписание занятий ниже 👇</p>
+            <img src="Raspisanie new uni.png" alt="Расписание академии" style="width: 60%; border-radius: 10px;">
+        
+	<h2>Расписание Колледжа</h2>
+            <p>Посмотрите актуальное расписание занятий ниже 👇</p>
+            <img src="raspisanie new kol.png" alt="Расписание академии" style="width: 60%; border-radius: 10px;">
+        </section>
+
+
+        <section id="map">
+            <h2>Планировка колледжа</h2>
+            <p>Наш колледж состоит из пяти этажей. Ниже представлены фото этажей 👇</p>
+
+            <div class="floors">
+                <h3>1 этаж</h3>
+		<p>Первый этаж академии отведён под административные помещения. Лекции на этом этаже не проводят.​Слева и справа от входа располагаются гардеробы для верхней одежды.​ Ими могут пользоваться как студенты, так и преподаватели.Помимо административных помещений, на первом этаже так же располагаются актовый зал, спортивный зал и столовая.​</p>
+                <img src="first floor.jpg" style="width: 60%; border-radius: 10px;"">
+                <h3>2 этаж</h3>
+		<p>На втором этаже располагаются аудитории биологии, химии, физики и математики.​"ХХХ с первого этажа" — обозначение, показывающее, что определённые объекты с первого этажа имеют пространство на два этажа.​</p>
+		<img src="second floor.jpg" style="width: 60%; border-radius: 10px;"">
+                <h3>3 этаж</h3>
+		<p>На третьем этаже располагается библиотека, в которой помимо шкафов с книгами есть компьютеры. Студенты могут найти там всю необходимую для учёбы информацию.​Так же, на третьем этаже находятся аудитории философии и истории Тейвата. Аудитории значительно больше по сравнению с аудиториями на втором этаже.​</p>
+                <img src="third floor.jpg" style="width: 60%; border-radius: 10px;"">
+                <h3>4 этаж</h3>
+		<p>На четвёртом этаже располагаются аудитории по владению элементами, Тейватскому языку и искусству.​</p>
+                <img src="fourth floor.jpg" style="width: 60%; border-radius: 10px;"">
+                <h3>5 этаж</h3>
+		<p>Пятый этаж полностью состоит из свободных аудиторий.​Свободные аудитории необходимы в те моменты, когда у нескольких курсов в одно и то же время стоит одинаковый предмет. В таком случае, один из преподавателей остаётся в обычной аудитории, а другой вместе с курсом занимает свободную аудиторию. </p>
+                <img src="fifth floor.jpg" style="width: 60%; border-radius: 10px;"">
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2025 Академия Тейвата | Все права защищены
+        </footer>
+    </main>
+</body>
+</html>
